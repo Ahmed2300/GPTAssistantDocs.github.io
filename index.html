@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPTAssistant - Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        google: {
+                            blue: '#1a73e8',
+                            blueDark: '#1557b0',
+                            blueLight: '#e8f0fe',
+                            red: '#ea4335',
+                            yellow: '#fbbc04',
+                            green: '#34a853',
+                            gray: '#5f6368',
+                            grayLight: '#f8f9fa',
+                            grayBorder: '#dadce0',
+                        }
+                    },
+                    fontFamily: {
+                        'google': ['"Google Sans"', 'Roboto', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-roboto bg-white text-gray-800">
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 bg-white border-b border-google-grayBorder z-50">
+        <div class="flex items-center justify-between px-6 py-3">
+            <div class="flex items-center gap-4">
+                <button id="menu-toggle" class="p-2 hover:bg-gray-100 rounded-full transition-colors lg:hidden">
+                    <span class="material-icons">menu</span>
+                </button>
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-google-blue to-google-green rounded-lg flex items-center justify-center">
+                        <span class="material-icons text-white text-xl">smart_toy</span>
+                    </div>
+                    <div>
+                        <h1 class="font-google font-medium text-xl text-gray-800">GPTAssistant</h1>
+                        <p class="text-xs text-google-gray">v1.1.2 • Extension Documentation</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex items-center bg-google-grayLight rounded-full px-4 py-2">
+                    <span class="material-icons-outlined text-google-gray text-xl mr-2">search</span>
+                    <input type="text" id="search-input" placeholder="Search documentation..."
+                        class="bg-transparent outline-none text-sm w-64">
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <div class="flex pt-16">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar"
+            class="fixed left-0 top-16 bottom-0 w-72 bg-white border-r border-google-grayBorder overflow-y-auto transition-transform duration-300 z-40 lg:translate-x-0 -translate-x-full">
+            <nav class="p-4">
+                <!-- Getting Started -->
+                <div class="mb-6">
+                    <h3 class="text-xs font-medium text-google-gray uppercase tracking-wider mb-3 px-3">Getting Started
+                    </h3>
+                    <ul class="space-y-1">
+                        <li><a href="#overview" class="nav-link active">
+                                <span class="material-icons-outlined text-lg">home</span>Overview
+                            </a></li>
+                        <li><a href="#installation" class="nav-link">
+                                <span class="material-icons-outlined text-lg">download</span>Installation
+                            </a></li>
+                        <li><a href="#quickstart" class="nav-link">
+                                <span class="material-icons-outlined text-lg">rocket_launch</span>Quick Start
+                            </a></li>
+                    </ul>
+                </div>
+
+                <!-- Core Concepts -->
+                <div class="mb-6">
+                    <h3 class="text-xs font-medium text-google-gray uppercase tracking-wider mb-3 px-3">Core Concepts
+                    </h3>
+                    <ul class="space-y-1">
+                        <li><a href="#assistants" class="nav-link">
+                                <span class="material-icons-outlined text-lg">psychology</span>Assistants
+                            </a></li>
+                        <li><a href="#threads" class="nav-link">
+                                <span class="material-icons-outlined text-lg">forum</span>Threads & Messages
+                            </a></li>
+                        <li><a href="#runs" class="nav-link">
+                                <span class="material-icons-outlined text-lg">play_circle</span>Runs & Streaming
+                            </a></li>
+                        <li><a href="#files" class="nav-link">
+                                <span class="material-icons-outlined text-lg">folder</span>Files & Vector Stores
+                            </a></li>
+                    </ul>
+                </div>
+
+                <!-- Methods Reference -->
+                <div class="mb-6">
+                    <h3 class="text-xs font-medium text-google-gray uppercase tracking-wider mb-3 px-3">Methods (17)
+                    </h3>
+                    <ul class="space-y-1" id="methods-nav">
+                        <!-- Generated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Events Reference -->
+                <div class="mb-6">
+                    <h3 class="text-xs font-medium text-google-gray uppercase tracking-wider mb-3 px-3">Events (33)</h3>
+                    <ul class="space-y-1" id="events-nav">
+                        <!-- Generated by JS -->
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 lg:ml-72 min-h-screen">
+            <div class="max-w-4xl mx-auto px-6 py-8">
+
+                <!-- Hero Section -->
+                <section id="overview" class="mb-16">
+                    <div
+                        class="bg-gradient-to-br from-google-blue via-blue-600 to-google-green rounded-2xl p-8 text-white mb-8">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div
+                                class="w-16 h-16 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+                                <span class="material-icons text-4xl">smart_toy</span>
+                            </div>
+                            <div>
+                                <h1 class="font-google text-3xl font-medium">GPTAssistant Extension</h1>
+                                <p class="text-white/80">OpenAI Assistants API for Kodular & MIT App Inventor</p>
+                            </div>
+                        </div>
+                        <p class="text-lg text-white/90 mb-6">
+                            Build powerful AI-powered apps with conversation memory, file search, code interpretation,
+                            and real-time streaming — all with visual blocks!
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <div
+                                class="flex items-center gap-2 bg-white/20 backdrop-blur rounded-full px-4 py-2 text-sm">
+                                <span class="material-icons text-lg">inventory_2</span>
+                                <span>v1.1.2</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 bg-white/20 backdrop-blur rounded-full px-4 py-2 text-sm">
+                                <span class="material-icons text-lg">storage</span>
+                                <span>103 KB</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 bg-white/20 backdrop-blur rounded-full px-4 py-2 text-sm">
+                                <span class="material-icons text-lg">android</span>
+                                <span>API 14+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature Cards -->
+                    <div class="grid md:grid-cols-3 gap-4 mb-8">
+                        <div class="feature-card">
+                            <div class="feature-icon bg-blue-100 text-google-blue">
+                                <span class="material-icons">psychology</span>
+                            </div>
+                            <h3 class="font-medium text-gray-800 mb-1">AI Assistants</h3>
+                            <p class="text-sm text-google-gray">Create custom AI personalities with specific
+                                instructions and capabilities.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon bg-green-100 text-google-green">
+                                <span class="material-icons">bolt</span>
+                            </div>
+                            <h3 class="font-medium text-gray-800 mb-1">Real-time Streaming</h3>
+                            <p class="text-sm text-google-gray">Get instant responses with live streaming, just like
+                                ChatGPT.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon bg-yellow-100 text-google-yellow">
+                                <span class="material-icons">search</span>
+                            </div>
+                            <h3 class="font-medium text-gray-800 mb-1">RAG / File Search</h3>
+                            <p class="text-sm text-google-gray">Upload documents and let AI answer questions from your
+                                files.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Installation -->
+                <section id="installation" class="mb-16 scroll-mt-20">
+                    <h2 class="section-title">
+                        <span class="material-icons-outlined text-google-blue">download</span>
+                        Installation
+                    </h2>
+                    <div class="bg-google-grayLight rounded-xl p-6 mb-6">
+                        <ol class="space-y-4">
+                            <li class="flex gap-4">
+                                <span class="step-number">1</span>
+                                <div>
+                                    <h4 class="font-medium">Download the Extension</h4>
+                                    <p class="text-sm text-google-gray">Get the <code>.aix</code> file from your
+                                        purchase.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="step-number">2</span>
+                                <div>
+                                    <h4 class="font-medium">Import into Kodular/App Inventor</h4>
+                                    <p class="text-sm text-google-gray">Go to Extensions → Import extension → Select the
+                                        .aix file.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="step-number">3</span>
+                                <div>
+                                    <h4 class="font-medium">Add to Your Project</h4>
+                                    <p class="text-sm text-google-gray">Drag GPTAssistant from the palette to your
+                                        screen.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Quick Start -->
+                <section id="quickstart" class="mb-16 scroll-mt-20">
+                    <h2 class="section-title">
+                        <span class="material-icons-outlined text-google-green">rocket_launch</span>
+                        Quick Start
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="material-icons text-sm">code</span>
+                                Basic Chat Flow
+                            </div>
+                            <div class="p-4 space-y-3 text-sm">
+                                <p><strong>1.</strong> Initialize with your API key</p>
+                                <p><strong>2.</strong> Create an Assistant with name & instructions</p>
+                                <p><strong>3.</strong> Create a Thread for conversation</p>
+                                <p><strong>4.</strong> Add user messages to the Thread</p>
+                                <p><strong>5.</strong> Run the Assistant (streaming or polling)</p>
+                                <p><strong>6.</strong> Handle response events</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Assistants Section -->
+                <section id="assistants" class="mb-16 scroll-mt-20">
+                    <h2 class="section-title">
+                        <span class="material-icons-outlined text-google-blue">psychology</span>
+                        Assistants
+                    </h2>
+                    <p class="text-google-gray mb-6">
+                        Assistants are AI entities with specific personalities, instructions, and tool capabilities.
+                        They persist across sessions and can be reused.
+                    </p>
+                    <div class="info-callout info-callout-blue">
+                        <span class="material-icons">lightbulb</span>
+                        <div>
+                            <strong>Pro Tip:</strong> Store the Assistant ID in TinyDB after creation
+                            so you don't need to create a new one each time.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Threads Section -->
+                <section id="threads" class="mb-16 scroll-mt-20">
+                    <h2 class="section-title">
+                        <span class="material-icons-outlined text-google-blue">forum</span>
+                        Threads & Messages
+                    </h2>
+                    <p class="text-google-gray mb-6">
+                        Threads represent conversations. Messages are added to threads and maintain context
+                        across the entire conversation history.
+                    </p>
+                </section>
+
+                <!-- Runs Section -->
+                <section id="runs" class="mb-16 scroll-mt-20">
+                    <h2 class="section-title">
+                        <span class="material-icons-outlined text-google-blue">play_circle</span>
+                        Runs & Streaming
+                    </h2>
+                    <p class="text-google-gray mb-6">
+                        A Run executes the Assistant on a Thread. You can choose between polling
+                        (wait for completion) or streaming (real-time token-by-token).
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-google-grayLight rounded-xl p-5">
+                            <h4 class="font-medium flex items-center gap-2 mb-2">
+                                <span class="material-icons text-google-blue">sync</span>
+                                Polling Mode
+                            </h4>
+                            <p class="text-sm text-google-gray">
+                                Periodically check if the run is complete. Simpler but less interactive.
+                            </p>
+                        </div>
+                        <div class="bg-google-grayLight rounded-xl p-5">
+                            <h4 class="font-medium flex items-center gap-2 mb-2">
+                                <span class="material-icons text-google-green">stream</span>
+                                Streaming Mode
+                            </h4>
+                            <p class="text-sm text-google-gray">
+                                Receive tokens as they're generated. ChatGPT-like typing effect!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Files Section -->
+                <section id="files" class="mb-16 scroll-mt-20">
+                    <h2 class="section-title">
+                        <span class="material-icons-outlined text-google-blue">folder</span>
+                        Files & Vector Stores
+                    </h2>
+                    <p class="text-google-gray mb-6">
+                        Upload files to OpenAI and create vector stores for RAG (Retrieval-Augmented Generation).
+                        This enables your Assistant to search and answer questions from your documents.
+                    </p>
+                </section>
+
+                <!-- Methods Section -->
+                <section id="methods-section" class="mb-16 scroll-mt-20">
+                    <h2 class="section-title">
+                        <span class="material-icons-outlined text-google-blue">code</span>
+                        Methods Reference
+                    </h2>
+                    <p class="text-google-gray mb-6">
+                        GPTAssistant provides <strong>17 methods</strong> for interacting with the OpenAI Assistants
+                        API.
+                    </p>
+                    <div id="methods-content" class="space-y-6">
+                        <!-- Generated by JS -->
+                    </div>
+                </section>
+
+                <!-- Events Section -->
+                <section id="events-section" class="mb-16 scroll-mt-20">
+                    <h2 class="section-title">
+                        <span class="material-icons-outlined text-google-yellow">bolt</span>
+                        Events Reference
+                    </h2>
+                    <p class="text-google-gray mb-6">
+                        GPTAssistant fires <strong>33 events</strong> to notify you of results, status changes, and
+                        errors.
+                    </p>
+                    <div id="events-content" class="space-y-6">
+                        <!-- Generated by JS -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="back-to-top"
+        class="fixed bottom-6 right-6 w-12 h-12 bg-google-blue text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all hover:bg-google-blueDark">
+        <span class="material-icons">arrow_upward</span>
+    </button>
+
+    <!-- Overlay for mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
