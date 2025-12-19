@@ -242,23 +242,158 @@
                         <span class="material-icons-outlined text-google-green">rocket_launch</span>
                         Quick Start
                     </h2>
-                    <div class="space-y-6">
-                        <div class="code-block">
-                            <div class="code-header">
-                                <span class="material-icons text-sm">code</span>
-                                Basic Chat Flow
+                    <p class="text-google-gray mb-6">
+                        Follow these 6 steps to create a basic chat with your AI assistant. Each step shows the
+                        corresponding block you'll use in Kodular/App Inventor.
+                    </p>
+
+                    <!-- Step 1: Initialize -->
+                    <div class="quickstart-step mb-6">
+                        <div class="flex items-start gap-4 mb-3">
+                            <span class="step-number">1</span>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-lg">Initialize with your API key</h4>
+                                <p class="text-sm text-google-gray">Call this first to set up authentication with
+                                    OpenAI. Get your key from platform.openai.com.</p>
                             </div>
-                            <div class="p-4 space-y-3 text-sm">
-                                <p><strong>1.</strong> Initialize with your API key</p>
-                                <p><strong>2.</strong> Create an Assistant with name & instructions</p>
-                                <p><strong>3.</strong> Create a Thread for conversation</p>
-                                <p><strong>4.</strong> Add user messages to the Thread</p>
-                                <p><strong>5.</strong> Run the Assistant (streaming or polling)</p>
-                                <p><strong>6.</strong> Handle response events</p>
+                        </div>
+                        <div class="ml-12 bg-gray-50 rounded-xl p-4 border border-google-grayBorder">
+                            <img src="./images/Initialize_Method.png" alt="Initialize block"
+                                class="max-w-full h-auto rounded-lg">
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Create Assistant -->
+                    <div class="quickstart-step mb-6">
+                        <div class="flex items-start gap-4 mb-3">
+                            <span class="step-number">2</span>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-lg">Create an Assistant with name & instructions</h4>
+                                <p class="text-sm text-google-gray">Define your AI's personality, capabilities, and the
+                                    model to use. Handle the <strong>AssistantCreated</strong> event to get the
+                                    assistant ID.</p>
+                            </div>
+                        </div>
+                        <div class="ml-12 bg-gray-50 rounded-xl p-4 border border-google-grayBorder space-y-3">
+                            <img src="./images/CreateAssistant_Method.png" alt="CreateAssistant block"
+                                class="max-w-full h-auto rounded-lg">
+                            <div class="flex items-center gap-2 text-sm text-google-gray">
+                                <span class="material-icons text-google-yellow text-base">bolt</span>
+                                <span>Event:</span>
+                            </div>
+                            <img src="./images/AssistantCreated_Event.png" alt="AssistantCreated event"
+                                class="max-w-full h-auto rounded-lg">
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Create Thread -->
+                    <div class="quickstart-step mb-6">
+                        <div class="flex items-start gap-4 mb-3">
+                            <span class="step-number">3</span>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-lg">Create a Thread for conversation</h4>
+                                <p class="text-sm text-google-gray">A Thread holds the conversation history. Create one
+                                    per chat session. Handle <strong>ThreadCreated</strong> to get the thread ID.</p>
+                            </div>
+                        </div>
+                        <div class="ml-12 bg-gray-50 rounded-xl p-4 border border-google-grayBorder space-y-3">
+                            <img src="./images/CreateThread_Method.png" alt="CreateThread block"
+                                class="max-w-full h-auto rounded-lg">
+                            <div class="flex items-center gap-2 text-sm text-google-gray">
+                                <span class="material-icons text-google-yellow text-base">bolt</span>
+                                <span>Event:</span>
+                            </div>
+                            <img src="./images/ThreadCreated_Event.png" alt="ThreadCreated event"
+                                class="max-w-full h-auto rounded-lg">
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Add Message -->
+                    <div class="quickstart-step mb-6">
+                        <div class="flex items-start gap-4 mb-3">
+                            <span class="step-number">4</span>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-lg">Add user messages to the Thread</h4>
+                                <p class="text-sm text-google-gray">Send the user's question or message to the thread.
+                                    Role must be "user".</p>
+                            </div>
+                        </div>
+                        <div class="ml-12 bg-gray-50 rounded-xl p-4 border border-google-grayBorder space-y-3">
+                            <img src="./images/AddMessageToThread_Method.png" alt="AddMessageToThread block"
+                                class="max-w-full h-auto rounded-lg">
+                            <div class="flex items-center gap-2 text-sm text-google-gray">
+                                <span class="material-icons text-google-yellow text-base">bolt</span>
+                                <span>Event:</span>
+                            </div>
+                            <img src="./images/MessageAdded_Event.png" alt="MessageAdded event"
+                                class="max-w-full h-auto rounded-lg">
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Run Assistant -->
+                    <div class="quickstart-step mb-6">
+                        <div class="flex items-start gap-4 mb-3">
+                            <span class="step-number">5</span>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-lg">Run the Assistant (streaming or polling)</h4>
+                                <p class="text-sm text-google-gray">Execute the assistant on the thread. Use
+                                    <strong>CreateRunAndManage</strong> with streaming enabled for real-time responses!
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ml-12 bg-gray-50 rounded-xl p-4 border border-google-grayBorder">
+                            <img src="./images/CreateRunAndManage_Method.png" alt="CreateRunAndManage block"
+                                class="max-w-full h-auto rounded-lg">
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Handle Response -->
+                    <div class="quickstart-step mb-6">
+                        <div class="flex items-start gap-4 mb-3">
+                            <span class="step-number">6</span>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-lg">Handle response events</h4>
+                                <p class="text-sm text-google-gray">For streaming: use <strong>StreamTextDelta</strong>
+                                    to show text as it arrives (typing effect). For polling: use
+                                    <strong>RunCompletedAndMessagesFetched</strong> to get the full response.</p>
+                            </div>
+                        </div>
+                        <div class="ml-12 bg-gray-50 rounded-xl p-4 border border-google-grayBorder space-y-4">
+                            <div>
+                                <div class="flex items-center gap-2 text-sm text-google-green mb-2">
+                                    <span class="material-icons text-base">stream</span>
+                                    <span class="font-medium">Streaming Mode - Real-time typing effect:</span>
+                                </div>
+                                <img src="./images/StreamTextDelta_Event.png" alt="StreamTextDelta event"
+                                    class="max-w-full h-auto rounded-lg">
+                            </div>
+                            <div class="border-t border-google-grayBorder pt-4">
+                                <div class="flex items-center gap-2 text-sm text-google-blue mb-2">
+                                    <span class="material-icons text-base">sync</span>
+                                    <span class="font-medium">Polling Mode - Full response at once:</span>
+                                </div>
+                                <img src="./images/RunCompletedAndMessagesFetched_Event.png"
+                                    alt="RunCompletedAndMessagesFetched event" class="max-w-full h-auto rounded-lg">
                             </div>
                         </div>
                     </div>
+
+                    <!-- Pro Tips -->
+                    <div class="info-callout info-callout-green mt-8">
+                        <span class="material-icons">tips_and_updates</span>
+                        <div>
+                            <strong>Pro Tips:</strong>
+                            <ul class="text-sm mt-1 space-y-1 list-disc list-inside">
+                                <li>Store <code>assistantId</code> and <code>threadId</code> in TinyDB to reuse them
+                                    across app sessions</li>
+                                <li>Use streaming mode for a ChatGPT-like typing experience</li>
+                                <li>Always handle the <strong>ErrorOccurred</strong> event to show user-friendly error
+                                    messages</li>
+                            </ul>
+                        </div>
+                    </div>
                 </section>
+
 
                 <!-- Assistants Section -->
                 <section id="assistants" class="mb-16 scroll-mt-20">
